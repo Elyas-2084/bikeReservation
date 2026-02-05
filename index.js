@@ -5,7 +5,7 @@ app.use(express.json());
 
 const PORT = 3000;
 
-// -------------------- داده‌ها --------------------
+
 const bikes = [
     { id: 1, isAvailable: true },
     { id: 2, isAvailable: true },
@@ -21,12 +21,12 @@ const bikes = [
 
 const activeRents = [];
 
-// -------------------- توابع کمکی --------------------
+
 function generateDeliveryCode() {
     return Math.random().toString(36).substring(2, 8).toUpperCase();
 }
 
-// -------------------- API رزرو دوچرخه --------------------
+
 app.post('/rent', (req, res) => {
     const { nationalCode } = req.body;
 
@@ -74,7 +74,7 @@ app.post('/rent', (req, res) => {
     });
 });
 
-// -------------------- API برگشت دوچرخه --------------------
+
 app.post('/return', (req, res) => {
     const { deliveryCode } = req.body;
 
@@ -112,7 +112,7 @@ app.post('/return', (req, res) => {
     });
 });
 
-// -------------------- اجرای سرور --------------------
+
 app.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`);
 });
